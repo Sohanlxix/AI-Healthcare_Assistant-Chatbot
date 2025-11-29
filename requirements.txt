@@ -1,0 +1,7 @@
+Flask
+langchain
+langchain-groq
+python-dotenv
+pandas
+PyPDF2
+Pillow
