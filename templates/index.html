@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Assistant - AI-Powered Medical Support</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="AI-powered healthcare assistant for medical guidance and report analysis">
+    <meta name="keywords" content="healthcare, AI, medical assistant, health chatbot, medical analysis">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+        ☰
+    </button>
+    
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>📋 Chat History</h2>
+                <button id="new-chat-btn" class="btn-primary">✨ New Chat</button>
+            </div>
+            <div class="sidebar-content">
+                <h3>🔍 Find Doctors</h3>
+                <div class="doctor-search">
+                    <input type="text" id="specialization-input" placeholder="e.g., cardiology, dermatology" aria-label="Doctor specialization">
+                    <button id="search-doctors-btn" class="btn-secondary">🔍 Find Doctors</button>
+                </div>
+                <div class="specialization-list">
+                    <small>Available: General Medicine, Cardiology, Dermatology, Orthopedics, etc.</small>
+                </div>
+                
+                <h3>📄 Medical Report Analysis</h3>
+                <div class="file-upload">
+                    <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload medical report">
+                    <button id="analyze-btn" class="btn-secondary">🔍 Analyze Report</button>
+                </div>
+                <div class="upload-info">
+                    <small>Supported formats: PDF, JPG, PNG</small>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="memory-status">
+                    <small id="memory-indicator">💾 Memory: Active (10 chats)</small>
+                </div>
+                <button id="clear-chat-btn" class="btn-danger">🗑️ Clear Chat</button>
+            </div>
+        </aside>
+        
+        <main class="chat-area">
+            <div class="chat-header">
+                <h1>🏥 Healthcare Assistant</h1>
+                <p class="chat-subtitle">Your AI-powered medical companion</p>
+            </div>
+            <div id="chat-window" class="chat-window" role="log" aria-live="polite" aria-label="Chat messages">
+                <!-- Messages will be dynamically added here -->
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Ask me about your health concerns..." aria-label="Type your message">
+                <button id="send-btn" aria-label="Send message">📤</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
